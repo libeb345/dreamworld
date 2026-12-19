@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "signal=0": {
+      "model": "dreamworld:block/signal_off"
+    },
+    "signal=1": {
+      "model": "dreamworld:block/signal_red"
+    },
+    "signal=2": {
+      "model": "dreamworld:block/signal_yellow"
+    },
+    "signal=3": {
+      "model": "dreamworld:block/signal_green"
+    }
+  }
+}

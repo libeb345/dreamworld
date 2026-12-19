@@ -1,0 +1,26 @@
+# Gradle / build output
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Dev run directory (worlds, logs, crash reports, eula)
+run/
+
+# Local runtime logs (game client/server output copied into the project root)
+latest.log
+*.log
+__pycache__/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+out/
+
+# OS
+Thumbs.db
+.DS_Store

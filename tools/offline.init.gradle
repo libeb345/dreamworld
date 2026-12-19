@@ -1,0 +1,24 @@
+// Optional offline helper for this machine.
+// The Gradle cache on this box was populated through a NeoForged CDN mirror, so
+// tools/offline.init.gradle points dependency resolution at a hardlinked local
+// Maven mirror of that cache. Normal builds do not need this file.
+def mirrorDir = new File(System.getProperty('user.home'), '.gradle/dreamworld-offline-repo')
+if (mirrorDir.isDirectory()) {
+    allprojects { p ->
+        p.repositories {
+            maven {
+                name = 'LocalOfflineMirror'
+                url = mirrorDir.toURI()
+            }
+        }
+    }
+    gradle.projectsEvaluated {
+        allprojects { p ->
+            def local = p.repositories.findByName('LocalOfflineMirror')
+            if (local != null) {
+                p.repositories.remove(local)
+                p.repositories.add(0, local)
+            }
+        }
+    }
+}
