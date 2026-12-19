@@ -4,7 +4,7 @@ license = "GPL-3.0-only"
 
 [[mods]]
 modId = "dreamworld"
-version = "1.0.0"
+version = "0.1-beta"
 displayName = "Dreamworld: Platform 8"
 authors = "libeb345"
 description = '''An ephemeral dream dimension on Platform 8. Eat a Cloudberry Pastry, sleep in a bed, solve the station, and wake up with a Sacred Proof. They are watching from the clouds.'''

@@ -3,8 +3,8 @@
 一个独立运行的 **Minecraft 1.21.1 / NeoForge 21.1.248** 模组：吃下入梦餐点后右键床，以为会去云端上的美梦，实际进入的是名为「八番站台」的线性规则怪谈恐怖副本。站台有寂静岭式的 **表里世界** 两面：表世界是灰雾弥漫的站台，里世界是同一座站台锈蚀、血污的另一面；通过「血锈镜」或剧情节点（安静门开启时的警报）在两面之间切换。三块记忆碎片各藏一道必须自己解开的谜题，答案才是出口密码；此外还要在里世界的维护间找到保险丝、装进控制室的照明闸，才能借光听录音带。解开密码、跑进白光，才会在告示牌前醒来。
 
 - 模组 ID：`dreamworld`
-- 版本：`1.0.0`
-- 产物：`build/libs/dreamworld-1.0.0.jar`
+- 版本：`0.1-beta`（测试版 0.1）
+- 产物：`build/libs/dreamworld-0.1-beta.jar`
 - 无需任何额外前置模组（不需要 GeckoLib、Curios、KubeJS 或整合包层）
 
 ---
@@ -111,7 +111,7 @@
 .\gradlew.bat build --offline -I tools\offline.init.gradle
 ```
 
-- 产物：`build/libs/dreamworld-1.0.0.jar`
+- 产物：`build/libs/dreamworld-0.1-beta.jar`
 - 安装：把 jar 放进 NeoForge 1.21.1（21.1.248 或更高）的 `mods/` 目录。服务端可单独加载逻辑；客户端需同时安装才能看到自定义 HUD、笑靥模型、晕影和 Toast。
 - 关于 `tools/offline.init.gradle`：本机的 Gradle 缓存是通过 NeoForged CDN 镜像抓取的，离线解析时仓库 ID 不匹配；该脚本把依赖指向 `~/.gradle/dreamworld-offline-repo`（用硬链接从本机缓存整理出的 Maven 镜像，不额外占磁盘）。联网环境不需要它。
 - 本机为让 `gradlew` 在断网时可用，已把已安装的 Gradle 8.10.2 补进 `~/.gradle/wrapper/dists/` 里 wrapper 期望的哈希目录；这是本机环境操作，不属于工程内容。
@@ -132,7 +132,7 @@
 
 已在本地完成：
 
-- `compileJava` 与 `clean build` 通过（JDK 21 / Gradle 8.10.2 / NeoForge 21.1.248），产物 `build/libs/dreamworld-1.0.0.jar`。
+- `compileJava` 与 `clean build` 通过（JDK 21 / Gradle 8.10.2 / NeoForge 21.1.248），产物 `build/libs/dreamworld-0.1-beta.jar`。
 - 开发服务器 `runServer` 正常加载模组，无启动异常；最终构建完成后再次启动并通过下列全部断言后正常 `stop`。
 
 **最终验证（`runServer` + RCON 实测，均 PASS）**
