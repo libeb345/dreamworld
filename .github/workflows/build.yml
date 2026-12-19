@@ -33,7 +33,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Build with Gradle
-        run: ./gradlew build --no-daemon --stacktrace
+        # gradle.properties points toolchain discovery at local Windows JDK paths for offline
+        # builds; override it with the runner's own JDK 21 so Linux CI can resolve the toolchain.
+        run: ./gradlew build --no-daemon --stacktrace -Porg.gradle.java.installations.paths="$JAVA_HOME"
 
       - name: Upload built jar
         uses: actions/upload-artifact@v7.0.2
