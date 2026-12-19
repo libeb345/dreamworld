@@ -1,5 +1,8 @@
 # Dreamworld: Platform 8（梦世界 · 八番站台）
 
+[![Build](https://github.com/libeb345/dreamworld/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/libeb345/dreamworld/actions/workflows/build.yml)
+
+
 一个独立运行的 **Minecraft 1.21.1 / NeoForge 21.1.248** 模组：吃下入梦餐点后右键床，以为会去云端上的美梦，实际进入的是名为「八番站台」的线性规则怪谈恐怖副本。站台有寂静岭式的 **表里世界** 两面：表世界是灰雾弥漫的站台，里世界是同一座站台锈蚀、血污的另一面；通过「血锈镜」或剧情节点（安静门开启时的警报）在两面之间切换。三块记忆碎片各藏一道必须自己解开的谜题，答案才是出口密码；此外还要在里世界的维护间找到保险丝、装进控制室的照明闸，才能借光听录音带。解开密码、跑进白光，才会在告示牌前醒来。
 
 - 模组 ID：`dreamworld`
@@ -112,6 +115,7 @@
 ```
 
 - 产物：`build/libs/dreamworld-0.1-beta.jar`
+- **GitHub Actions 自动编译**：`.github/workflows/build.yml` 在 push 到 `main`、推送 `v*` 标签、向 `main` 提交 PR 或手动 `workflow_dispatch` 时，用 Temurin JDK 21 执行 `./gradlew build`，并把 `build/libs/*.jar` 作为 Artifact `dreamworld-jar` 上传（保留 14 天）；构建状态见仓库顶部 Build 徽章或 Actions 页。
 - 安装：把 jar 放进 NeoForge 1.21.1（21.1.248 或更高）的 `mods/` 目录。服务端可单独加载逻辑；客户端需同时安装才能看到自定义 HUD、笑靥模型、晕影和 Toast。
 - 关于 `tools/offline.init.gradle`：本机的 Gradle 缓存是通过 NeoForged CDN 镜像抓取的，离线解析时仓库 ID 不匹配；该脚本把依赖指向 `~/.gradle/dreamworld-offline-repo`（用硬链接从本机缓存整理出的 Maven 镜像，不额外占磁盘）。联网环境不需要它。
 - 本机为让 `gradlew` 在断网时可用，已把已安装的 Gradle 8.10.2 补进 `~/.gradle/wrapper/dists/` 里 wrapper 期望的哈希目录；这是本机环境操作，不属于工程内容。
